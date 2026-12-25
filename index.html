@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seokyun Kang | Graduate School of Artificial Intelligence, POSTECH</title>
+<meta name="description" content="Seokyun Kang · Integrated M.S./Ph.D. Student · Graduate School of Artificial Intelligence, POSTECH · I design algorithms for geometric problems. For example, how can we slide one convex shape over another to maximize their overlap?">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<style>
+:root{
+  --ink:#141417; --red:#c81935; --body:#454348; --secondary:#5d5a61;
+  --line:#e5e3e4; --paper:#fff8f8; --header:76px;
+  --serif:Georgia,"Times New Roman",Times,serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:var(--header);scroll-behavior:smooth}
+body,h1,h2,h3,p{margin:0}
+body{font:16px/1.63 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);letter-spacing:-.009em;background:#fff;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button,a,select,summary{color:inherit;cursor:pointer;letter-spacing:inherit;font:inherit;text-decoration:none}
+button,select{background:none;border:0;padding:0}
+a:hover,summary:hover,button:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #e1213f;outline-offset:4px}
+::selection{background:#ffd5dc}
+.wrap{width:min(86%,1110px);margin-inline:auto}
+.skip{position:absolute;top:-200px;left:10px;background:white;padding:12px;z-index:6}
+.skip:focus{top:8px}
+header{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--line)}
+.bar,nav,.contacts,.section-head,.tools,footer .wrap{display:flex;align-items:center}
+.bar{min-height:calc(var(--header) - 1px);gap:clamp(20px,3vw,42px)}
+.brand{display:block;width:clamp(183px,17vw,226px);margin-right:auto;font:700 24px/1 Arial,sans-serif;letter-spacing:-.05em}
+.brand:hover{text-decoration:none}
+.brand svg{margin-top:clamp(3px,.32vw,5px);display:block;width:100%;height:auto}
+nav{white-space:nowrap;align-self:stretch;gap:clamp(20px,2.6vw,36px);font-size:14.5px;font-weight:500;letter-spacing:-.012em;color:#383638}
+nav a{display:flex;align-items:center;position:relative}
+nav a:hover,nav a[aria-current]{text-decoration:none;color:var(--red)}
+nav a:after{position:absolute;bottom:-1px;left:0;right:0;content:'';height:2px;background:var(--red);transform:scaleX(0);transition:transform .16s}
+nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
+.cv{background:#da1837;color:white;border-radius:5px;font-weight:550;font-size:14px;line-height:1.5;letter-spacing:.01em;padding:9px 17px;white-space:nowrap}
+.cv:hover{background:#b3122c;text-decoration:none}
+.out span{font:normal 1.09em/1 Arial,sans-serif;display:inline-block;margin-left:4px;transform:rotate(-45deg);vertical-align:0}
+#menu{display:none}
+#about{background:var(--paper);border-bottom:1px solid #f5e6e9}
+.hero{display:grid;grid-template-columns:1.24fr 1fr;gap:5%;align-items:center;padding:clamp(54px,4.6vw,70px) 0}
+.profile{display:flex;align-items:center;gap:clamp(23px,2.75vw,36px)}
+.portrait{display:block;flex:none;width:33%;aspect-ratio:4/5;object-fit:cover;border-radius:9px;max-width:212px}
+.identity{min-width:0}
+.profile:not(:has(.portrait)) h1{font-size:clamp(52px,5.6vw,76px)}
+h1{font:400 clamp(41px,4.57vw,62px)/1.08 var(--serif);letter-spacing:-.058em;color:#131315;margin:0 0 17px}
+.role{font-size:18px;font-weight:550;line-height:1.5;letter-spacing:-.02em}
+.school{font-size:16px;color:var(--body);margin-top:2px;white-space:pre-line;text-wrap:balance}
+.contacts{flex-wrap:wrap;gap:8px 20px;margin-top:22px}
+.contacts a{font-size:15px;color:var(--red);font-weight:550}
+.email{border-bottom:1px solid #edabb6}
+.email:hover{border-color:#ce1936;text-decoration:none}
+.research h2{font:600 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:16px;display:flex;align-items:center;gap:9px}
+.research h2:before{content:"";height:8px;width:8px;background:#e1213f}
+.intro{font:400 clamp(20px,1.65vw,23px)/1.43 var(--serif);letter-spacing:-.018em;text-wrap:pretty;white-space:pre-line;margin-bottom:18px}
+.topic{font-size:15px;color:var(--body);line-height:1.65;letter-spacing:-.004em}
+.topic+.topic{margin-top:12px}
+.topic strong{color:var(--ink);font-weight:600;display:block}.topic{ text-wrap:pretty }
+h2{font:400 clamp(33px,3vw,42px)/1.12 var(--serif);letter-spacing:-.044em}
+.section-head{justify-content:space-between;gap:20px;padding-bottom:24px}
+.publications{padding:54px 0 0}
+select{color:var(--body);font-size:14px;line-height:1.45;background:white;border:1px solid #dedbdd;border-radius:5px;padding:8px 28px 8px 12px}
+.filter{display:none}
+.js .filter{display:inline-flex}
+.paper,.row{display:grid;grid-template-columns:clamp(105px,12.5vw,174px) minmax(0,1fr);border-top:1px solid var(--line);gap:20px}
+.paper{padding:29px 0 30px}
+.paper .year{font:italic 25px/1.18 var(--serif);color:var(--red);letter-spacing:-.03em}
+.paper h3{font:500 clamp(21px,1.85vw,25px)/1.28 var(--serif);letter-spacing:-.022em;text-wrap:pretty}
+.paper h3 a:hover{color:var(--red);text-decoration-thickness:1px}
+.authors{margin-top:9px;font-size:15px;color:var(--body)}
+.authors strong{color:#151517;font-weight:600}
+.venue{margin-top:3px;font-size:15px;color:var(--secondary);font-style:italic}
+.tools{position:relative;flex-wrap:wrap;column-gap:23px;margin-top:12px;color:var(--red);font-size:14px;font-weight:550}
+.tools a,.tools button,summary{padding-block:5px}
+details{display:contents}
+details[open]::details-content{display:contents}
+details:not([open]) p{display:none}
+summary{display:inline-flex;gap:6px;list-style:none;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:400 17px/1 Arial}
+details[open] summary:after{content:'−'}
+details p{order:9;flex:0 0 100%;margin-top:10px;color:var(--body);font-size:16px;font-weight:400;line-height:1.75;padding-left:16px;border-left:2px solid #ee8a9c;white-space:pre-line}
+.cite{display:none}
+.js .cite{display:inline-block}
+.manuscripts{padding-top:30px}
+.manuscripts h2{font-size:30px;margin-bottom:18px}
+.manuscripts .year{color:#bf1732;font:600 13px/1.6 Arial;letter-spacing:.002em;margin-top:4px}
+.rows{display:grid;grid-template-columns:minmax(160px,23%) minmax(0,1fr);column-gap:4%;border-top:1px solid #d6d4d5;padding:45px 0;margin-top:20px}
+.rows+.rows{margin-top:0}
+.rows h2{font-size:clamp(31px,2.6vw,38px)}
+.row{grid-template-columns:minmax(125px,21%) 1fr;padding:20px 0;gap:20px}
+.row:first-child{border:0;padding-top:4px}
+.row:last-child{padding-bottom:3px}
+.period{font:400 14px/1.65 Arial;letter-spacing:0;color:var(--red);font-variant-numeric:tabular-nums}
+.row h3{font-size:17px;font-weight:550;line-height:1.45;letter-spacing:-.016em;text-wrap:pretty}
+.row p{font-size:15px;color:var(--body);line-height:1.55;margin-top:6px;white-space:pre-line}
+footer{background:var(--paper);border-top:1px solid var(--line)}
+footer .wrap{gap:10px 28px;flex-wrap:wrap;color:var(--body);padding:30px 0;font-size:14px}
+footer a{color:var(--red)}
+.top{margin-left:auto}
+dialog{border:1px solid var(--line);border-radius:8px;max-width:min(90vw,550px);color:var(--ink);padding:22px}
+dialog::backdrop{background:#15101566}
+dialog p{user-select:all}
+dialog button{margin-top:15px;font-weight:600;color:var(--red)}
+@media(max-width:1060px){
+ .wrap{width:89%}
+ .hero{gap:4%;padding:50px 0}
+ .contacts{gap:5px 14px}
+ .contacts a{font-size:14px}
+ .portrait{width:32%}
+ .profile{gap:20px}
+ .school{font-size:16px}
+ .role{font-size:18px}
+ .intro{font-size:20px}
+ .row{grid-template-columns:minmax(105px,22%) 1fr}
+ .rows{column-gap:3%}
+}
+@media(max-width:940px){
+ :root{--header:65px}
+ .bar{gap:clamp(10px,3vw,20px)}
+ .brand{width:clamp(141px,46vw,198px);font-size:20px}
+ .cv{padding:7px 14px}
+ html:not(.js) .bar{padding:14px 0;flex-wrap:wrap}
+ html:not(.js) header{position:static}
+ html:not(.js) nav{order:3;width:100%;justify-content:space-between}
+ html:not(.js) nav a{padding-block:2px;font-size:14px}
+ .js #menu{display:inline-block;font-weight:550;font-size:14px;min-height:42px}
+ nav{align-self:auto;flex-wrap:wrap;gap:8px 12px}
+ .js nav{display:none;position:absolute;inset:100% 0 auto 0;background:white;padding:10px 5.5% 16px;box-shadow:0 14px 25px #20121a12;border-bottom:1px solid var(--line)}
+ .js nav.open{display:block}
+ nav a{padding:10px 0;font-size:16px}
+ nav a:after{display:none}
+ .hero{display:block;padding:42px 0}
+ .portrait{width:28%;max-width:158px}
+ .profile{gap:28px}
+ h1{font-size:clamp(42px,10.8vw,65px);margin-bottom:14px}
+ .contacts{margin-top:18px}
+ .research{border-top:1px solid #f0dfe2;margin-top:30px;padding-top:27px}
+ .research h2{font-size:11.5px;margin-bottom:12px}
+ .intro{font-size:21px;margin-bottom:17px;max-width:680px}
+ .topic{max-width:680px}
+ .rows{display:block;padding:34px 0}
+ .rows h2{margin-bottom:23px}
+ .row{grid-template-columns:22% 1fr}
+ .paper{grid-template-columns:81px minmax(0,1fr)}
+ .publications{padding-top:37px}
+}
+@media(max-width:590px){
+ .wrap{width:87.5%}
+ .hero{padding:32px 0}
+ .profile{display:grid;grid-template-columns:29% 1fr;gap:15px 5%}
+ .portrait{width:100%;grid-row:1/4;align-self:center}
+ .identity{display:contents}
+ .contacts{grid-column:1/-1;margin-top:3px}
+ .profile h1{font-size:clamp(31px,8.8vw,46px);margin:0 0 3px}
+ .profile .role{font-size:clamp(13px,3.8vw,17px);line-height:1.28;margin-bottom:-8px}
+ .profile .school{font-size:clamp(13px,3.55vw,16px);margin-top:0;text-wrap:pretty}
+ .research{margin-top:23px;padding-top:23px}
+ h1{font-size:clamp(40px,12.8vw,62px)}
+ .contacts{gap:6px 18px}
+ .contacts a{font-size:14px}
+ .topic{font-size:14.5px}
+ .intro{font-size:20px;line-height:1.4}
+ .role{font-size:17px}
+ .school{font-size:15px;line-height:1.45}
+ .section-head{padding-bottom:17px}
+ h2{font-size:32px}
+ .manuscripts h2,.rows h2{font-size:29px}
+ .manuscripts{padding-top:19px}
+ .filter select{font-size:13px;padding:7px 9px}
+ .paper,.row{grid-template-columns:1fr;gap:9px;padding:23px 0}
+ .paper .year{font-size:20px}
+ .manuscripts .year{font-size:14px;margin-top:0}
+ .paper h3{font-size:21.5px}
+ .authors,.venue,.row p{font-size:14.5px}
+ .tools{gap:0 18px;font-size:13.5px;margin-top:9px}
+ .tools button,.tools a,.tools summary{padding-block:8px}
+ .rows{padding:32px 0}
+ .row{padding:17px 0;gap:3px}
+ .row h3{font-size:16.5px}
+ .period{font-size:13.5px;font-weight:500}
+ .rows h2{margin-bottom:18px}
+ footer .wrap{column-gap:13px;font-size:13px}
+ footer span{width:100%}
+}
+@media(max-width:590px){
+ .profile:not(:has(.portrait)){display:block}
+ .profile:not(:has(.portrait)) h1{font-size:clamp(40px,12.5vw,60px);margin-bottom:14px}
+ .profile:not(:has(.portrait)) .role{font-size:17px;margin-bottom:6px}
+ .profile:not(:has(.portrait)) .school{font-size:15px}
+ .profile:not(:has(.portrait)) .contacts{margin-top:17px}
+}
+@media(max-width:365px){
+ .wrap{width:89%}
+ .tools{column-gap:11px}
+ .contacts{gap:7px 15px}
+ .section-head{gap:8px}
+ .filter select{padding-inline:5px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav a:after{transition:none}}
+@media print{
+ :root{--paper:white}
+ header,footer,.tools,.filter,.js .filter,dialog{display:none!important}
+ .wrap{width:100%}
+ .hero,.rows{padding:18px 0}
+ .portrait{max-width:115px}
+ .paper,.row{break-inside:avoid;padding:12px 0}
+ .paper[hidden]{display:grid!important}
+ h1{font-size:40px}
+ h2,.rows h2,.manuscripts h2{font-size:23px;break-after:avoid}
+ .intro,.paper h3,.row h3{font-size:15px}
+ .publications,.manuscripts{padding-top:19px}
+ .topic,.role,.school,.authors,.venue,.row p,.contacts a,.period{font-size:12px}
+}
+</style>
+</head>
+<body>
+<!--start-->
+  <a href="#about" class="skip">Skip to content</a>
+  <header>
+    <div class="bar wrap">
+      <a class="brand" href="#about" aria-label="Seokyun Kang home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 665 97" role="img" aria-label="Seokyun Kang" fill="#141417" fill-rule="evenodd"><g transform="translate(2 0)"><path d="M55 1H23A22 22 0 0 0 23 45H34A7.5 7.5 0 0 1 34 60H1L15 74H34A21.5 21.5 0 0 0 34 31H23A8 8 0 0 1 23 15H41Z"/><path fill="#e1213f" d="M56 6V21H41Z"/></g><g transform="translate(63.5 0)"><path d="M53.53 52H13.60A14.3 14.3 0 0 0 37.43 56.78L49.32 62.19A27 27 0 1 1 53.53 52ZM13.60 42H40.40A14.3 14.3 0 0 0 13.60 42Z"/></g><g transform="translate(122 0)"><path d="M27 20A27 27 0 1 0 27 74A27 27 0 1 0 27 20ZM27 33A14 14 0 1 1 27 61A14 14 0 1 1 27 33Z"/><path fill="#e1213f" d="M21.5 41.5H32.5V52.5H21.5Z"/></g><g transform="translate(182 0)"><path d="M0 2H13.5V73H0Z"/><path fill="#e1213f" d="M17 45 34.5 21H50.5L33 45Z"/><path d="M17 49H33L51 73H35Z"/></g><g transform="translate(237 0)"><path fill="#e1213f" d="M0 21H15L25.2 45.5 17.8 62.9Z"/><path d="M39.3 21H54L22.3 95H7.55Z"/></g><g transform="translate(295 0)"><path d="M50 21V73H36.5V68.8Q31 74 22.8 74C8.6 74 0 64.7 0 50V21H13.5V49Q13.5 61 24.4 61C31.7 61 36.5 55.7 36.5 48.2V21Z"/></g><g transform="translate(352 0)"><path d="M0 73V21H13.5V25.2Q19 20 27.2 20C41.4 20 50 29.3 50 44V73H36.5V45Q36.5 33 25.6 33C18.3 33 13.5 38.3 13.5 45.8V73Z"/></g><g transform="translate(429.5 0)"><path d="M0 2H14V73H0Z"/><path fill="#e1213f" d="M17.5 35.5 43 2H61L35.5 35.5Z"/><path d="M17.5 39.5H35.5L62 73H44Z"/></g><g transform="translate(492 0)"><path d="M54 73H41V69.03A27 27 0 1 1 41 24.97V21H54ZM27 33A14 14 0 1 0 27 61A14 14 0 1 0 27 33Z"/></g><g transform="translate(553 0)"><path d="M0 73V21H13.5V25.2Q19 20 27.2 20C41.4 20 50 29.3 50 44V73H36.5V45Q36.5 33 25.6 33C18.3 33 13.5 38.3 13.5 45.8V73Z"/></g><g transform="translate(609 0)"><path d="M54 69C54 86 42.3 95 26 95Q10 95 1.5 84L12.2 77Q17.5 83 26 83Q41 83 41 69.03A27 27 0 1 1 41 24.97V21H54ZM27 33A14 14 0 1 0 27 61A14 14 0 1 0 27 33Z"/></g></svg></a>
+      <nav aria-label="Main" id="nav"><a href="#about">About</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#awards">Awards</a></nav>
+      <a class="out cv" target="_blank" rel="noopener noreferrer" href="CV.pdf">CV<span aria-hidden="true">→</span></a>
+      <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </header>
+  <main>
+    <section id="about">
+      <div class="hero wrap">
+        <div class="profile">
+          <img class="portrait" src="profile.png" alt="Portrait of Seokyun Kang" fetchpriority="high">
+          <div class="identity">
+          <h1>Seokyun Kang</h1>
+          <p class="role">Integrated M.S./Ph.D. Student</p>
+          <p class="school">Graduate School of Artificial Intelligence, POSTECH</p>
+          <div class="contacts"><a class="email" href="mailto:sykang0330@postech.ac.kr">sykang0330@postech.ac.kr</a><a class="out " target="_blank" rel="noopener noreferrer" href="https://orcid.org/0009-0000-7934-4356">ORCID<span aria-hidden="true">→</span></a></div>
+          </div>
+        </div>
+        <div class="research">
+          <h2>Research interests</h2>
+          <p class="intro">I design algorithms for geometric problems. For example, how can we slide one convex shape over another to maximize their overlap?</p>
+          <p class="topic"><strong>Computational geometry</strong> Packing, shape matching, and geometric optimization</p>
+          <p class="topic"><strong>Algorithms</strong> Data structures for queries, streaming algorithms, and NP-completeness</p>
+        </div>
+      </div>
+    </section>
+    <section id="publications" class="wrap publications">
+      <div class="section-head">
+        <h2>Publications</h2>
+        <label class="filter"><select id="filter" aria-label="Filter publications by year"><option value="">All years</option><option>2026</option><option>2025</option></select></label>
+      </div>
+      
+        <article class="paper" data-year="2026">
+          <div class="year">2026</div>
+          <div>
+            <h3><a href="https://doi.org/10.4230/LIPIcs.SoCG.2026.108" target="_blank" rel="noopener noreferrer">CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations (CG Challenge)</a></h3>
+            <p class="authors">Jaegun Lee, <strong>Seokyun Kang</strong>, Hyeonseok Lee, Hyeyun Yang, Taehoon Ahn</p>
+            <p class="venue">42nd International Symposium on Computational Geometry (SoCG 2026)</p>
+            <div class="tools">
+              <details><summary>Summary</summary><p>Given several triangulations of the same point set, we searched for a common triangulation that minimizes the total number of parallel flip rounds needed to reach it from all the inputs. Our team solved all 250 instances and placed third in the CG:SHOP 2026 Challenge.</p></details>
+              <a class="out " target="_blank" rel="noopener noreferrer" href="https://doi.org/10.4230/LIPIcs.SoCG.2026.108">DOI<span aria-hidden="true">→</span></a>
+              <a class="out " target="_blank" rel="noopener noreferrer" href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol367-socg2026/LIPIcs.SoCG.2026.108/LIPIcs.SoCG.2026.108.pdf">PDF<span aria-hidden="true">→</span></a>
+              <button class="cite" data-citation="Jaegun Lee, Seokyun Kang, Hyeonseok Lee, Hyeyun Yang, Taehoon Ahn. CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations (CG Challenge). 42nd International Symposium on Computational Geometry (SoCG 2026). https://doi.org/10.4230/LIPIcs.SoCG.2026.108" type="button">Copy citation</button>
+            </div>
+          </div>
+        </article>
+        <article class="paper" data-year="2025">
+          <div class="year">2025</div>
+          <div>
+            <h3><a href="https://doi.org/10.1137/1.9781611978322.117" target="_blank" rel="noopener noreferrer">Minimum Convex Hull and Maximum Overlap of Two Convex Polytopes</a></h3>
+            <p class="authors">Mook Kwon Jung, <strong>Seokyun Kang</strong>, Hee-Kap Ahn</p>
+            <p class="venue">ACM-SIAM Symposium on Discrete Algorithms (SODA 2025)</p>
+            <div class="tools">
+              <details><summary>Summary</summary><p>We study how to translate one convex polytope relative to another to minimize the size of their convex hull or maximize their overlap. For two convex polygons in the plane, we find a minimum-area hull in linear time.</p></details>
+              <a class="out " target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1137/1.9781611978322.117">DOI<span aria-hidden="true">→</span></a>
+              
+              <button class="cite" data-citation="Mook Kwon Jung, Seokyun Kang, Hee-Kap Ahn. Minimum Convex Hull and Maximum Overlap of Two Convex Polytopes. ACM-SIAM Symposium on Discrete Algorithms (SODA 2025). https://doi.org/10.1137/1.9781611978322.117" type="button">Copy citation</button>
+            </div>
+          </div>
+        </article>
+    </section>
+    <section class="wrap manuscripts" id="manuscripts">
+      <h2>Manuscript</h2>
+      
+        <article class="paper" data-year="">
+          <div class="year">Under submission</div>
+          <div>
+            <h3>Streaming k-Simplification under Dynamic Time Warping</h3>
+            <p class="authors"><strong>Seokyun Kang</strong>, Hwi Kim, Haoqiang Huang, Siu-Wing Cheng, Hee-Kap Ahn</p>
+            <p class="venue">ACM-SIAM Symposium on Discrete Algorithms (SODA 2027)</p>
+            
+          </div>
+        </article>
+    </section>
+    <section id="talks" class="rows wrap">
+      <h2>Talks</h2>
+      <div class="items">
+        <article class="row">
+          <span class="period">Aug 2026</span>
+          <div><h3>CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations</h3><p>26th Korea–Japan Joint Workshop on Algorithms and Computation (WAAC 2026)</p></div>
+        </article>
+        <article class="row">
+          <span class="period">Jun 2026</span>
+          <div><h3>CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations</h3><p>42nd International Symposium on Computational Geometry (SoCG 2026)</p></div>
+        </article>
+        <article class="row">
+          <span class="period">Aug 2025</span>
+          <div><h3>Minimum Convex Hull of Two Convex Polytopes</h3><p>25th Japan–Korea Joint Workshop on Algorithms and Computation (WAAC 2025)</p></div>
+        </article>
+      </div>
+    </section>
+    <section id="projects" class="rows wrap">
+      <h2>Research projects</h2>
+      <div class="items">
+        <article class="row">
+          <span class="period">Apr – Dec 2025</span>
+          <div><h3>Automatic Design for Flexible Printed Circuit Boards (FPCBs)</h3><p>Samsung Electronics</p></div>
+        </article>
+        <article class="row">
+          <span class="period">Feb 2023 – Dec 2024</span>
+          <div><h3>Optimal Data Structures and Algorithmic Applications in Dynamic Geometric Environments</h3><p>Software Star Lab</p></div>
+        </article>
+        <article class="row">
+          <span class="period">Feb – Jun 2024</span>
+          <div><h3>Forecasting Block Assembly Delays and Predicting Completion Schedules</h3><p>Samsung Heavy Industries</p></div>
+        </article>
+        <article class="row">
+          <span class="period">May – Jul 2023</span>
+          <div><h3>Predicting the Risk of Transaction Termination Due to Management Disruptions</h3><p>Samsung Heavy Industries</p></div>
+        </article>
+      </div>
+    </section>
+    <section id="education" class="rows wrap">
+      <h2>Education</h2>
+      <div class="items">
+        <article class="row">
+          <span class="period">Feb 2023 – Present</span>
+          <div><h3>Integrated M.S./Ph.D. in Artificial Intelligence</h3><p>Pohang University of Science and Technology (POSTECH)</p></div>
+        </article>
+        <article class="row">
+          <span class="period">Mar 2018 – Feb 2023</span>
+          <div><h3>B.S. in Electrical Engineering and Computer Science</h3><p>Gwangju Institute of Science and Technology (GIST)
+Minor in Mathematics</p></div>
+        </article>
+      </div>
+    </section>
+    <section id="awards" class="rows wrap">
+      <h2>Awards &amp; fellowships</h2>
+      <div class="items">
+        <article class="row">
+          <span class="period">Jun 2026</span>
+          <div><h3>CG:SHOP 2026 Challenge</h3><p>Third place</p></div>
+        </article>
+        <article class="row">
+          <span class="period">Spring 2026</span>
+          <div><h3>4th Brain Korea 21 Program Research Fellowship</h3><p>Fellowship for selected graduate students</p></div>
+        </article>
+        <article class="row">
+          <span class="period">2024</span>
+          <div><h3>4th Brain Korea 21 Best Paper Award</h3><p>Second prize</p></div>
+        </article>
+        <article class="row">
+          <span class="period">2024</span>
+          <div><h3>Best Research Project Award</h3><p>Samsung Heavy Industries</p></div>
+        </article>
+        <article class="row">
+          <span class="period">Mar 2023 – Present</span>
+          <div><h3>4th Brain Korea 21 Program Fellowship</h3><p>Graduate fellowship</p></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© Seokyun Kang</span><a href="mailto:sykang0330@postech.ac.kr">sykang0330@postech.ac.kr</a><a class="top" href="#about">Back to top ↑</a></div></footer>
+<!--end-->
+<dialog id="citation" aria-label="Citation"><p></p><form method="dialog"><button>Close</button></form></dialog>
+<script type="application/json" id="profile">
+{
+  "language": "en",
+  "name": {
+    "en": "Seokyun Kang"
+  },
+  "role": {
+    "en": "Integrated M.S./Ph.D. Student"
+  },
+  "affiliation": {
+    "en": "Graduate School of Artificial Intelligence, POSTECH"
+  },
+  "bio": {
+    "en": "I design algorithms for geometric problems. For example, how can we slide one convex shape over another to maximize their overlap?"
+  },
+  "email": "sykang0330@postech.ac.kr",
+  "scholar": "",
+  "orcid": "https://orcid.org/0009-0000-7934-4356",
+  "github": "",
+  "cv": "CV.pdf",
+  "research": [
+    {
+      "title": {
+        "en": "Computational geometry"
+      },
+      "description": {
+        "en": "Packing, shape matching, and geometric optimization"
+      }
+    },
+    {
+      "title": {
+        "en": "Algorithms"
+      },
+      "description": {
+        "en": "Data structures for queries, streaming algorithms, and NP-completeness"
+      }
+    }
+  ],
+  "publications": [
+    {
+      "year": "2026",
+      "title": "CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations (CG Challenge)",
+      "authors": "Jaegun Lee, Seokyun Kang, Hyeonseok Lee, Hyeyun Yang, Taehoon Ahn",
+      "venue": "42nd International Symposium on Computational Geometry (SoCG 2026)",
+      "status": "",
+      "url": "https://doi.org/10.4230/LIPIcs.SoCG.2026.108",
+      "pdf": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol367-socg2026/LIPIcs.SoCG.2026.108/LIPIcs.SoCG.2026.108.pdf",
+      "abstract": {
+        "en": "Given several triangulations of the same point set, we searched for a common triangulation that minimizes the total number of parallel flip rounds needed to reach it from all the inputs. Our team solved all 250 instances and placed third in the CG:SHOP 2026 Challenge."
+      }
+    },
+    {
+      "year": "2025",
+      "title": "Minimum Convex Hull and Maximum Overlap of Two Convex Polytopes",
+      "authors": "Mook Kwon Jung, Seokyun Kang, Hee-Kap Ahn",
+      "venue": "ACM-SIAM Symposium on Discrete Algorithms (SODA 2025)",
+      "status": "",
+      "url": "https://doi.org/10.1137/1.9781611978322.117",
+      "pdf": "",
+      "abstract": {
+        "en": "We study how to translate one convex polytope relative to another to minimize the size of their convex hull or maximize their overlap. For two convex polygons in the plane, we find a minimum-area hull in linear time."
+      }
+    },
+    {
+      "year": "",
+      "title": "Streaming k-Simplification under Dynamic Time Warping",
+      "authors": "Seokyun Kang, Hwi Kim, Haoqiang Huang, Siu-Wing Cheng, Hee-Kap Ahn",
+      "venue": "ACM-SIAM Symposium on Discrete Algorithms (SODA 2027)",
+      "status": "Under submission",
+      "url": "",
+      "pdf": "",
+      "abstract": {
+        "en": ""
+      }
+    }
+  ],
+  "experience": [
+    {
+      "period": "Jun 2026",
+      "title": {
+        "en": "CG:SHOP 2026 Challenge"
+      },
+      "place": {
+        "en": "Third place"
+      }
+    },
+    {
+      "period": "Spring 2026",
+      "title": {
+        "en": "4th Brain Korea 21 Program Research Fellowship"
+      },
+      "place": {
+        "en": "Fellowship for selected graduate students"
+      }
+    },
+    {
+      "period": "2024",
+      "title": {
+        "en": "4th Brain Korea 21 Best Paper Award"
+      },
+      "place": {
+        "en": "Second prize"
+      }
+    },
+    {
+      "period": "2024",
+      "title": {
+        "en": "Best Research Project Award"
+      },
+      "place": {
+        "en": "Samsung Heavy Industries"
+      }
+    },
+    {
+      "period": "Mar 2023 – Present",
+      "title": {
+        "en": "4th Brain Korea 21 Program Fellowship"
+      },
+      "place": {
+        "en": "Graduate fellowship"
+      }
+    }
+  ],
+  "education": [
+    {
+      "period": "Feb 2023 – Present",
+      "title": {
+        "en": "Integrated M.S./Ph.D. in Artificial Intelligence"
+      },
+      "place": {
+        "en": "Pohang University of Science and Technology (POSTECH)"
+      }
+    },
+    {
+      "period": "Mar 2018 – Feb 2023",
+      "title": {
+        "en": "B.S. in Electrical Engineering and Computer Science"
+      },
+      "place": {
+        "en": "Gwangju Institute of Science and Technology (GIST)\nMinor in Mathematics"
+      }
+    }
+  ],
+  "presentations": [
+    {
+      "period": "Aug 2026",
+      "title": {
+        "en": "CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations"
+      },
+      "place": {
+        "en": "26th Korea–Japan Joint Workshop on Algorithms and Computation (WAAC 2026)"
+      }
+    },
+    {
+      "period": "Jun 2026",
+      "title": {
+        "en": "CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations"
+      },
+      "place": {
+        "en": "42nd International Symposium on Computational Geometry (SoCG 2026)"
+      }
+    },
+    {
+      "period": "Aug 2025",
+      "title": {
+        "en": "Minimum Convex Hull of Two Convex Polytopes"
+      },
+      "place": {
+        "en": "25th Japan–Korea Joint Workshop on Algorithms and Computation (WAAC 2025)"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "period": "Apr – Dec 2025",
+      "title": {
+        "en": "Automatic Design for Flexible Printed Circuit Boards (FPCBs)"
+      },
+      "place": {
+        "en": "Samsung Electronics"
+      }
+    },
+    {
+      "period": "Feb 2023 – Dec 2024",
+      "title": {
+        "en": "Optimal Data Structures and Algorithmic Applications in Dynamic Geometric Environments"
+      },
+      "place": {
+        "en": "Software Star Lab"
+      }
+    },
+    {
+      "period": "Feb – Jun 2024",
+      "title": {
+        "en": "Forecasting Block Assembly Delays and Predicting Completion Schedules"
+      },
+      "place": {
+        "en": "Samsung Heavy Industries"
+      }
+    },
+    {
+      "period": "May – Jul 2023",
+      "title": {
+        "en": "Predicting the Risk of Transaction Termination Due to Management Disruptions"
+      },
+      "place": {
+        "en": "Samsung Heavy Industries"
+      }
+    }
+  ]
+}
+</script>
+<script>
+'use strict';
+document.documentElement.classList.add('js');
+const nav=document.querySelector('#nav'), menu=document.querySelector('#menu');
+const toggle=open=>{
+  menu.setAttribute('aria-expanded',String(open));
+  menu.textContent=open?'Close':'Menu';
+  nav.classList.toggle('open',open);
+};
+menu.onclick=()=>toggle(!nav.classList.contains('open'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}
+});
+document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)});
+const anchors=Array.from(nav.querySelectorAll('a'));
+const sections=anchors.map(a=>document.querySelector(a.hash));
+function activeSection(){
+  let n=0;
+  sections.forEach((s,i)=>{if(s.getBoundingClientRect().top<=116)n=i});
+  if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-3)n=sections.length-1;
+  anchors.forEach((a,i)=>{if(i===n)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+window.addEventListener('scroll',activeSection,{passive:true});
+window.addEventListener('resize',activeSection);
+activeSection();
+const filter=document.querySelector('#filter');
+if(filter)filter.onchange=()=>{
+  document.querySelectorAll('#publications .paper').forEach(p=>p.hidden=!!filter.value&&p.dataset.year!==filter.value);
+  activeSection();
+};
+const dialog=document.querySelector('#citation');
+document.querySelectorAll('.cite').forEach(button=>{
+  button.onclick=async()=>{
+    const txt=button.dataset.citation;
+    try{
+      await navigator.clipboard.writeText(txt);
+      button.textContent='Copied';
+      clearTimeout(button.timer);
+      button.timer=setTimeout(()=>button.textContent='Copy citation',2000);
+    }catch{
+      dialog.querySelector('p').textContent=txt;
+      dialog.showModal();
+      const range=document.createRange();range.selectNodeContents(dialog.querySelector('p'));
+      const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+    }
+  };
+});
+</script>
+</body>
+</html>
