@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seokyun Kang | Graduate School of Artificial Intelligence, POSTECH</title>
+<title>Seokyun Kang</title>
 <meta name="description" content="Seokyun Kang · Integrated M.S./Ph.D. Student · Graduate School of Artificial Intelligence, POSTECH · I design algorithms for geometric problems. For example, how can we slide one convex shape over another to maximize their overlap?">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48 64x64">
@@ -19,9 +19,9 @@
 html{scroll-padding-top:var(--header);scroll-behavior:smooth}
 body,h1,h2,h3,p{margin:0}
 body{font:16px/1.63 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);letter-spacing:-.009em;background:#fff;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
-button,a,select,summary{color:inherit;cursor:pointer;letter-spacing:inherit;font:inherit;text-decoration:none}
+button,a,select{color:inherit;cursor:pointer;letter-spacing:inherit;font:inherit;text-decoration:none}
 button,select{background:none;border:0;padding:0}
-a:hover,summary:hover,button:hover{text-decoration:underline;text-underline-offset:4px}
+a:hover,button:hover{text-decoration:underline;text-underline-offset:4px}
 :focus-visible{outline:3px solid #e1213f;outline-offset:4px}
 ::selection{background:#ffd5dc}
 .wrap{width:min(86%,1110px);margin-inline:auto}
@@ -40,7 +40,6 @@ nav a:after{position:absolute;bottom:-1px;left:0;right:0;content:'';height:2px;b
 nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 .cv{background:#da1837;color:white;border-radius:5px;font-weight:550;font-size:14px;line-height:1.5;letter-spacing:.01em;padding:9px 17px;white-space:nowrap}
 .cv:hover{background:#b3122c;text-decoration:none}
-.out span{font:normal 1.09em/1 Arial,sans-serif;display:inline-block;margin-left:4px;transform:rotate(-45deg);vertical-align:0}
 #menu{display:none}
 #about{background:var(--paper);border-bottom:1px solid #f5e6e9}
 .hero{display:grid;grid-template-columns:1.24fr 1fr;gap:5%;align-items:center;padding:clamp(54px,4.6vw,70px) 0}
@@ -76,20 +75,9 @@ select{color:var(--body);font-size:14px;line-height:1.45;background:white;border
 .authors strong{color:#151517;font-weight:600}
 .venue{margin-top:3px;font-size:15px;color:var(--secondary);font-style:italic}
 .tools{position:relative;flex-wrap:wrap;column-gap:23px;margin-top:12px;color:var(--red);font-size:14px;font-weight:550}
-.tools a,.tools button,summary{padding-block:5px}
-details{display:contents}
-details[open]::details-content{display:contents}
-details:not([open]) p{display:none}
-summary{display:inline-flex;gap:6px;list-style:none;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary:after{content:'+';font:400 17px/1 Arial}
-details[open] summary:after{content:'−'}
-details p{order:9;flex:0 0 100%;margin-top:10px;color:var(--body);font-size:16px;font-weight:400;line-height:1.75;padding-left:16px;border-left:2px solid #ee8a9c;white-space:pre-line}
+.tools a,.tools button{padding-block:5px}
 .cite{display:none}
 .js .cite{display:inline-block}
-.manuscripts{padding-top:30px}
-.manuscripts h2{font-size:30px;margin-bottom:18px}
-.manuscripts .year{color:#bf1732;font:600 13px/1.6 Arial;letter-spacing:.002em;margin-top:4px}
 .rows{display:grid;grid-template-columns:minmax(160px,23%) minmax(0,1fr);column-gap:4%;border-top:1px solid #d6d4d5;padding:45px 0;margin-top:20px}
 .rows+.rows{margin-top:0}
 .rows h2{font-size:clamp(31px,2.6vw,38px)}
@@ -170,16 +158,14 @@ dialog button{margin-top:15px;font-weight:600;color:var(--red)}
  .school{font-size:15px;line-height:1.45}
  .section-head{padding-bottom:17px}
  h2{font-size:32px}
- .manuscripts h2,.rows h2{font-size:29px}
- .manuscripts{padding-top:19px}
+ .rows h2{font-size:29px}
  .filter select{font-size:13px;padding:7px 9px}
  .paper,.row{grid-template-columns:1fr;gap:9px;padding:23px 0}
  .paper .year{font-size:20px}
- .manuscripts .year{font-size:14px;margin-top:0}
  .paper h3{font-size:21.5px}
  .authors,.venue,.row p{font-size:14.5px}
  .tools{gap:0 18px;font-size:13.5px;margin-top:9px}
- .tools button,.tools a,.tools summary{padding-block:8px}
+ .tools button,.tools a{padding-block:8px}
  .rows{padding:32px 0}
  .row{padding:17px 0;gap:3px}
  .row h3{font-size:16.5px}
@@ -212,9 +198,9 @@ dialog button{margin-top:15px;font-weight:600;color:var(--red)}
  .paper,.row{break-inside:avoid;padding:12px 0}
  .paper[hidden]{display:grid!important}
  h1{font-size:40px}
- h2,.rows h2,.manuscripts h2{font-size:23px;break-after:avoid}
+ h2,.rows h2{font-size:23px;break-after:avoid}
  .intro,.paper h3,.row h3{font-size:15px}
- .publications,.manuscripts{padding-top:19px}
+ .publications{padding-top:19px}
  .topic,.role,.school,.authors,.venue,.row p,.contacts a,.period{font-size:12px}
 }
 </style>
@@ -226,7 +212,7 @@ dialog button{margin-top:15px;font-weight:600;color:var(--red)}
     <div class="bar wrap">
       <a class="brand" href="#about" aria-label="Seokyun Kang home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 665 97" role="img" aria-label="Seokyun Kang" fill="#141417" fill-rule="evenodd"><g transform="translate(2 0)"><path d="M55 1H23A22 22 0 0 0 23 45H34A7.5 7.5 0 0 1 34 60H1L15 74H34A21.5 21.5 0 0 0 34 31H23A8 8 0 0 1 23 15H41Z"/><path fill="#e1213f" d="M56 6V21H41Z"/></g><g transform="translate(63.5 0)"><path d="M53.53 52H13.60A14.3 14.3 0 0 0 37.43 56.78L49.32 62.19A27 27 0 1 1 53.53 52ZM13.60 42H40.40A14.3 14.3 0 0 0 13.60 42Z"/></g><g transform="translate(122 0)"><path d="M27 20A27 27 0 1 0 27 74A27 27 0 1 0 27 20ZM27 33A14 14 0 1 1 27 61A14 14 0 1 1 27 33Z"/><path fill="#e1213f" d="M21.5 41.5H32.5V52.5H21.5Z"/></g><g transform="translate(182 0)"><path d="M0 2H13.5V73H0Z"/><path fill="#e1213f" d="M17 45 34.5 21H50.5L33 45Z"/><path d="M17 49H33L51 73H35Z"/></g><g transform="translate(237 0)"><path fill="#e1213f" d="M0 21H15L25.2 45.5 17.8 62.9Z"/><path d="M39.3 21H54L22.3 95H7.55Z"/></g><g transform="translate(295 0)"><path d="M50 21V73H36.5V68.8Q31 74 22.8 74C8.6 74 0 64.7 0 50V21H13.5V49Q13.5 61 24.4 61C31.7 61 36.5 55.7 36.5 48.2V21Z"/></g><g transform="translate(352 0)"><path d="M0 73V21H13.5V25.2Q19 20 27.2 20C41.4 20 50 29.3 50 44V73H36.5V45Q36.5 33 25.6 33C18.3 33 13.5 38.3 13.5 45.8V73Z"/></g><g transform="translate(429.5 0)"><path d="M0 2H14V73H0Z"/><path fill="#e1213f" d="M17.5 35.5 43 2H61L35.5 35.5Z"/><path d="M17.5 39.5H35.5L62 73H44Z"/></g><g transform="translate(492 0)"><path d="M54 73H41V69.03A27 27 0 1 1 41 24.97V21H54ZM27 33A14 14 0 1 0 27 61A14 14 0 1 0 27 33Z"/></g><g transform="translate(553 0)"><path d="M0 73V21H13.5V25.2Q19 20 27.2 20C41.4 20 50 29.3 50 44V73H36.5V45Q36.5 33 25.6 33C18.3 33 13.5 38.3 13.5 45.8V73Z"/></g><g transform="translate(609 0)"><path d="M54 69C54 86 42.3 95 26 95Q10 95 1.5 84L12.2 77Q17.5 83 26 83Q41 83 41 69.03A27 27 0 1 1 41 24.97V21H54ZM27 33A14 14 0 1 0 27 61A14 14 0 1 0 27 33Z"/></g></svg></a>
       <nav aria-label="Main" id="nav"><a href="#about">About</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#awards">Awards</a></nav>
-      <a class="out cv" target="_blank" rel="noopener noreferrer" href="CV.pdf">CV<span aria-hidden="true">→</span></a>
+      <a class="out cv" target="_blank" rel="noopener noreferrer" href="CV.pdf">CV</a>
       <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
   </header>
@@ -239,7 +225,7 @@ dialog button{margin-top:15px;font-weight:600;color:var(--red)}
           <h1>Seokyun Kang</h1>
           <p class="role">Integrated M.S./Ph.D. Student</p>
           <p class="school">Graduate School of Artificial Intelligence, POSTECH</p>
-          <div class="contacts"><a class="email" href="mailto:sykang0330@postech.ac.kr">sykang0330@postech.ac.kr</a><a class="out " target="_blank" rel="noopener noreferrer" href="https://orcid.org/0009-0000-7934-4356">ORCID<span aria-hidden="true">→</span></a></div>
+          <div class="contacts"><a class="email" href="mailto:sykang0330@postech.ac.kr">sykang0330@postech.ac.kr</a><a class="out" target="_blank" rel="noopener noreferrer" href="https://orcid.org/0009-0000-7934-4356">ORCID</a></div>
           </div>
         </div>
         <div class="research">
@@ -263,9 +249,8 @@ dialog button{margin-top:15px;font-weight:600;color:var(--red)}
             <p class="authors">Jaegun Lee, <strong>Seokyun Kang</strong>, Hyeonseok Lee, Hyeyun Yang, Taehoon Ahn</p>
             <p class="venue">42nd International Symposium on Computational Geometry (SoCG 2026)</p>
             <div class="tools">
-              <details><summary>Summary</summary><p>Given several triangulations of the same point set, we searched for a common triangulation that minimizes the total number of parallel flip rounds needed to reach it from all the inputs. Our team solved all 250 instances and placed third in the CG:SHOP 2026 Challenge.</p></details>
-              <a class="out " target="_blank" rel="noopener noreferrer" href="https://doi.org/10.4230/LIPIcs.SoCG.2026.108">DOI<span aria-hidden="true">→</span></a>
-              <a class="out " target="_blank" rel="noopener noreferrer" href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol367-socg2026/LIPIcs.SoCG.2026.108/LIPIcs.SoCG.2026.108.pdf">PDF<span aria-hidden="true">→</span></a>
+              <a class="out" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.4230/LIPIcs.SoCG.2026.108">DOI</a>
+              <a class="out" target="_blank" rel="noopener noreferrer" href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol367-socg2026/LIPIcs.SoCG.2026.108/LIPIcs.SoCG.2026.108.pdf">PDF</a>
               <button class="cite" data-citation="Jaegun Lee, Seokyun Kang, Hyeonseok Lee, Hyeyun Yang, Taehoon Ahn. CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations (CG Challenge). 42nd International Symposium on Computational Geometry (SoCG 2026). https://doi.org/10.4230/LIPIcs.SoCG.2026.108" type="button">Copy citation</button>
             </div>
           </div>
@@ -277,24 +262,10 @@ dialog button{margin-top:15px;font-weight:600;color:var(--red)}
             <p class="authors">Mook Kwon Jung, <strong>Seokyun Kang</strong>, Hee-Kap Ahn</p>
             <p class="venue">ACM-SIAM Symposium on Discrete Algorithms (SODA 2025)</p>
             <div class="tools">
-              <details><summary>Summary</summary><p>We study how to translate one convex polytope relative to another to minimize the size of their convex hull or maximize their overlap. For two convex polygons in the plane, we find a minimum-area hull in linear time.</p></details>
-              <a class="out " target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1137/1.9781611978322.117">DOI<span aria-hidden="true">→</span></a>
+              <a class="out" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1137/1.9781611978322.117">DOI</a>
               
               <button class="cite" data-citation="Mook Kwon Jung, Seokyun Kang, Hee-Kap Ahn. Minimum Convex Hull and Maximum Overlap of Two Convex Polytopes. ACM-SIAM Symposium on Discrete Algorithms (SODA 2025). https://doi.org/10.1137/1.9781611978322.117" type="button">Copy citation</button>
             </div>
-          </div>
-        </article>
-    </section>
-    <section class="wrap manuscripts" id="manuscripts">
-      <h2>Manuscript</h2>
-      
-        <article class="paper" data-year="">
-          <div class="year">Under submission</div>
-          <div>
-            <h3>Streaming k-Simplification under Dynamic Time Warping</h3>
-            <p class="authors"><strong>Seokyun Kang</strong>, Hwi Kim, Haoqiang Huang, Siu-Wing Cheng, Hee-Kap Ahn</p>
-            <p class="venue">ACM-SIAM Symposium on Discrete Algorithms (SODA 2027)</p>
-            
           </div>
         </article>
     </section>
@@ -423,36 +394,16 @@ Minor in Mathematics</p></div>
       "title": "CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations (CG Challenge)",
       "authors": "Jaegun Lee, Seokyun Kang, Hyeonseok Lee, Hyeyun Yang, Taehoon Ahn",
       "venue": "42nd International Symposium on Computational Geometry (SoCG 2026)",
-      "status": "",
       "url": "https://doi.org/10.4230/LIPIcs.SoCG.2026.108",
-      "pdf": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol367-socg2026/LIPIcs.SoCG.2026.108/LIPIcs.SoCG.2026.108.pdf",
-      "abstract": {
-        "en": "Given several triangulations of the same point set, we searched for a common triangulation that minimizes the total number of parallel flip rounds needed to reach it from all the inputs. Our team solved all 250 instances and placed third in the CG:SHOP 2026 Challenge."
-      }
+      "pdf": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol367-socg2026/LIPIcs.SoCG.2026.108/LIPIcs.SoCG.2026.108.pdf"
     },
     {
       "year": "2025",
       "title": "Minimum Convex Hull and Maximum Overlap of Two Convex Polytopes",
       "authors": "Mook Kwon Jung, Seokyun Kang, Hee-Kap Ahn",
       "venue": "ACM-SIAM Symposium on Discrete Algorithms (SODA 2025)",
-      "status": "",
       "url": "https://doi.org/10.1137/1.9781611978322.117",
-      "pdf": "",
-      "abstract": {
-        "en": "We study how to translate one convex polytope relative to another to minimize the size of their convex hull or maximize their overlap. For two convex polygons in the plane, we find a minimum-area hull in linear time."
-      }
-    },
-    {
-      "year": "",
-      "title": "Streaming k-Simplification under Dynamic Time Warping",
-      "authors": "Seokyun Kang, Hwi Kim, Haoqiang Huang, Siu-Wing Cheng, Hee-Kap Ahn",
-      "venue": "ACM-SIAM Symposium on Discrete Algorithms (SODA 2027)",
-      "status": "Under submission",
-      "url": "",
-      "pdf": "",
-      "abstract": {
-        "en": ""
-      }
+      "pdf": ""
     }
   ],
   "experience": [
