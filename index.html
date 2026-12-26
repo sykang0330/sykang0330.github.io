@@ -75,9 +75,7 @@ select{color:var(--body);font-size:14px;line-height:1.45;background:white;border
 .authors strong{color:#151517;font-weight:600}
 .venue{margin-top:3px;font-size:15px;color:var(--secondary);font-style:italic}
 .tools{position:relative;flex-wrap:wrap;column-gap:23px;margin-top:12px;color:var(--red);font-size:14px;font-weight:550}
-.tools a,.tools button{padding-block:5px}
-.cite{display:none}
-.js .cite{display:inline-block}
+.tools a{padding-block:5px}
 .rows{display:grid;grid-template-columns:minmax(160px,23%) minmax(0,1fr);column-gap:4%;border-top:1px solid #d6d4d5;padding:45px 0;margin-top:20px}
 .rows+.rows{margin-top:0}
 .rows h2{font-size:clamp(31px,2.6vw,38px)}
@@ -91,10 +89,6 @@ footer{background:var(--paper);border-top:1px solid var(--line)}
 footer .wrap{gap:10px 28px;flex-wrap:wrap;color:var(--body);padding:30px 0;font-size:14px}
 footer a{color:var(--red)}
 .top{margin-left:auto}
-dialog{border:1px solid var(--line);border-radius:8px;max-width:min(90vw,550px);color:var(--ink);padding:22px}
-dialog::backdrop{background:#15101566}
-dialog p{user-select:all}
-dialog button{margin-top:15px;font-weight:600;color:var(--red)}
 @media(max-width:1060px){
  .wrap{width:89%}
  .hero{gap:4%;padding:50px 0}
@@ -165,7 +159,7 @@ dialog button{margin-top:15px;font-weight:600;color:var(--red)}
  .paper h3{font-size:21.5px}
  .authors,.venue,.row p{font-size:14.5px}
  .tools{gap:0 18px;font-size:13.5px;margin-top:9px}
- .tools button,.tools a{padding-block:8px}
+ .tools a{padding-block:8px}
  .rows{padding:32px 0}
  .row{padding:17px 0;gap:3px}
  .row h3{font-size:16.5px}
@@ -191,7 +185,7 @@ dialog button{margin-top:15px;font-weight:600;color:var(--red)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav a:after{transition:none}}
 @media print{
  :root{--paper:white}
- header,footer,.tools,.filter,.js .filter,dialog{display:none!important}
+ header,footer,.tools,.filter,.js .filter{display:none!important}
  .wrap{width:100%}
  .hero,.rows{padding:18px 0}
  .portrait{max-width:115px}
@@ -248,11 +242,7 @@ dialog button{margin-top:15px;font-weight:600;color:var(--red)}
             <h3><a href="https://doi.org/10.4230/LIPIcs.SoCG.2026.108" target="_blank" rel="noopener noreferrer">CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations (CG Challenge)</a></h3>
             <p class="authors">Jaegun Lee, <strong>Seokyun Kang</strong>, Hyeonseok Lee, Hyeyun Yang, Taehoon Ahn</p>
             <p class="venue">42nd International Symposium on Computational Geometry (SoCG 2026)</p>
-            <div class="tools">
-              <a class="out" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.4230/LIPIcs.SoCG.2026.108">DOI</a>
-              <a class="out" target="_blank" rel="noopener noreferrer" href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol367-socg2026/LIPIcs.SoCG.2026.108/LIPIcs.SoCG.2026.108.pdf">PDF</a>
-              <button class="cite" data-citation="Jaegun Lee, Seokyun Kang, Hyeonseok Lee, Hyeyun Yang, Taehoon Ahn. CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations (CG Challenge). 42nd International Symposium on Computational Geometry (SoCG 2026). https://doi.org/10.4230/LIPIcs.SoCG.2026.108" type="button">Copy citation</button>
-            </div>
+            <div class="tools"><a class="out" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.4230/LIPIcs.SoCG.2026.108">DOI</a><a class="out" target="_blank" rel="noopener noreferrer" href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol367-socg2026/LIPIcs.SoCG.2026.108/LIPIcs.SoCG.2026.108.pdf">PDF</a></div>
           </div>
         </article>
         <article class="paper" data-year="2025">
@@ -261,11 +251,7 @@ dialog button{margin-top:15px;font-weight:600;color:var(--red)}
             <h3><a href="https://doi.org/10.1137/1.9781611978322.117" target="_blank" rel="noopener noreferrer">Minimum Convex Hull and Maximum Overlap of Two Convex Polytopes</a></h3>
             <p class="authors">Mook Kwon Jung, <strong>Seokyun Kang</strong>, Hee-Kap Ahn</p>
             <p class="venue">ACM-SIAM Symposium on Discrete Algorithms (SODA 2025)</p>
-            <div class="tools">
-              <a class="out" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1137/1.9781611978322.117">DOI</a>
-              
-              <button class="cite" data-citation="Mook Kwon Jung, Seokyun Kang, Hee-Kap Ahn. Minimum Convex Hull and Maximum Overlap of Two Convex Polytopes. ACM-SIAM Symposium on Discrete Algorithms (SODA 2025). https://doi.org/10.1137/1.9781611978322.117" type="button">Copy citation</button>
-            </div>
+            <div class="tools"><a class="out" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1137/1.9781611978322.117">DOI</a></div>
           </div>
         </article>
     </section>
@@ -349,7 +335,6 @@ Minor in Mathematics</p></div>
   </main>
   <footer><div class="wrap"><span>© Seokyun Kang</span><a href="mailto:sykang0330@postech.ac.kr">sykang0330@postech.ac.kr</a><a class="top" href="#about">Back to top ↑</a></div></footer>
 <!--end-->
-<dialog id="citation" aria-label="Citation"><p></p><form method="dialog"><button>Close</button></form></dialog>
 <script type="application/json" id="profile">
 {
   "language": "en",
@@ -573,23 +558,6 @@ if(filter)filter.onchange=()=>{
   document.querySelectorAll('#publications .paper').forEach(p=>p.hidden=!!filter.value&&p.dataset.year!==filter.value);
   activeSection();
 };
-const dialog=document.querySelector('#citation');
-document.querySelectorAll('.cite').forEach(button=>{
-  button.onclick=async()=>{
-    const txt=button.dataset.citation;
-    try{
-      await navigator.clipboard.writeText(txt);
-      button.textContent='Copied';
-      clearTimeout(button.timer);
-      button.timer=setTimeout(()=>button.textContent='Copy citation',2000);
-    }catch{
-      dialog.querySelector('p').textContent=txt;
-      dialog.showModal();
-      const range=document.createRange();range.selectNodeContents(dialog.querySelector('p'));
-      const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
-    }
-  };
-});
 </script>
 </body>
 </html>
