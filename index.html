@@ -43,17 +43,24 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 #menu{display:none}
 #about{background:var(--paper);border-bottom:1px solid #f5e6e9}
 .hero{display:grid;grid-template-columns:1.24fr 1fr;gap:5%;align-items:center;padding:clamp(54px,4.6vw,70px) 0}
-.profile{display:flex;align-items:center;gap:clamp(23px,2.75vw,36px)}
-.portrait{display:block;flex:none;width:33%;aspect-ratio:4/5;object-fit:cover;border-radius:9px;max-width:212px}
+.profile{display:grid;grid-template-columns:33% minmax(0,1fr);align-items:center;gap:18px clamp(23px,2.75vw,36px)}
+.portrait{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:9px;max-width:212px}
 .identity{min-width:0}
+.identity:first-child{grid-column:1/-1}
 .profile:not(:has(.portrait)) h1{font-size:clamp(52px,5.6vw,76px)}
 h1{font:400 clamp(41px,4.57vw,62px)/1.08 var(--serif);letter-spacing:-.058em;color:#131315;margin:0 0 17px}
 .role{font-size:18px;font-weight:550;line-height:1.5;letter-spacing:-.02em}
 .school{font-size:16px;color:var(--body);margin-top:2px;white-space:pre-line;text-wrap:balance}
-.contacts{flex-wrap:wrap;gap:8px 20px;margin-top:22px}
-.contacts a{font-size:15px;color:var(--red);font-weight:550}
-.email{border-bottom:1px solid #edabb6}
-.email:hover{border-color:#ce1936;text-decoration:none}
+.icon{color:var(--red);display:block;flex:none}
+.facts{display:grid;gap:5px;margin-top:15px;font-size:15px;color:var(--body)}
+.facts p,.contacts a{display:flex;align-items:center;gap:7px;line-height:1.5}
+.facts .advisor{gap:6px}
+.advisor .icon{margin-right:1px}
+.advisor-link{color:var(--red);font-weight:550}
+.contacts{grid-column:1/-1;flex-wrap:wrap;justify-content:space-between;gap:0 12px;padding-top:9px;border-top:1px solid #ecdfe1}
+.contacts a{font-size:14.5px;color:var(--ink);font-weight:550;min-height:40px;white-space:nowrap}
+.contacts a:hover,.contacts a:focus-visible{color:var(--red)}
+.contacts a:hover .icon{color:#9c132a}
 .research h2{font:600 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:16px;display:flex;align-items:center;gap:9px}
 .research h2:before{content:"";height:8px;width:8px;background:#e1213f}
 .intro{font:400 clamp(20px,1.65vw,23px)/1.43 var(--serif);letter-spacing:-.018em;text-wrap:pretty;white-space:pre-line;margin-bottom:18px}
@@ -93,10 +100,9 @@ footer a{color:var(--red)}
 @media(max-width:1060px){
  .wrap{width:89%}
  .hero{gap:4%;padding:50px 0}
- .contacts{gap:5px 14px}
- .contacts a{font-size:14px}
- .portrait{width:32%}
- .profile{gap:20px}
+ .contacts{gap:0 10px}
+ .contacts a{font-size:13.5px;gap:5px}
+ .profile{grid-template-columns:32% minmax(0,1fr);column-gap:20px}
  .school{font-size:16px}
  .role{font-size:18px}
  .intro{font-size:20px}
@@ -119,10 +125,10 @@ footer a{color:var(--red)}
  nav a{padding:10px 0;font-size:16px}
  nav a:after{display:none}
  .hero{display:block;padding:42px 0}
- .portrait{width:28%;max-width:158px}
- .profile{gap:28px}
+ .portrait{max-width:180px}
+ .profile{grid-template-columns:min(28%,180px) minmax(0,1fr);column-gap:28px}
+ .contacts{max-width:610px}
  h1{font-size:clamp(42px,10.8vw,65px);margin-bottom:14px}
- .contacts{margin-top:18px}
  .research{border-top:1px solid #f0dfe2;margin-top:30px;padding-top:27px}
  .research h2{font-size:11.5px;margin-bottom:12px}
  .intro{font-size:21px;margin-bottom:17px;max-width:680px}
@@ -139,14 +145,18 @@ footer a{color:var(--red)}
  .profile{display:grid;grid-template-columns:29% 1fr;gap:15px 5%}
  .portrait{width:100%;grid-row:1/4;align-self:center}
  .identity{display:contents}
- .contacts{grid-column:1/-1;margin-top:3px}
+ .facts{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;margin-top:4px;font-size:14px}
+ .facts .icon{width:17px;height:17px}
+ .facts .advisor{gap:4px}
+ .facts .location{gap:4px}
+ .contacts{padding-top:12px;gap:8px 6px}
+ .contacts a{font-size:12.5px;letter-spacing:-.015em;gap:6px;min-width:40px;min-height:52px;flex-direction:column;justify-content:center}
+ .contacts .icon{width:21px;height:21px}
  .profile h1{font-size:clamp(31px,8.8vw,46px);margin:0 0 3px}
  .profile .role{font-size:clamp(13px,3.8vw,17px);line-height:1.28;margin-bottom:-8px}
  .profile .school{font-size:clamp(13px,3.55vw,16px);margin-top:0;text-wrap:pretty}
  .research{margin-top:23px;padding-top:23px}
  h1{font-size:clamp(40px,12.8vw,62px)}
- .contacts{gap:6px 18px}
- .contacts a{font-size:14px}
  .topic{font-size:14.5px}
  .intro{font-size:20px;line-height:1.4}
  .role{font-size:17px}
@@ -179,7 +189,8 @@ footer a{color:var(--red)}
 @media(max-width:365px){
  .wrap{width:89%}
  .tools{column-gap:11px}
- .contacts{gap:7px 15px}
+ .contacts a{font-size:12px}
+ .facts{font-size:13px;column-gap:8px}
  .section-head{gap:8px}
  .filter select{padding-inline:5px}
 }
@@ -207,7 +218,7 @@ footer a{color:var(--red)}
     <div class="bar wrap">
       <a class="brand" href="#about" aria-label="Seokyun Kang home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 665 97" role="img" aria-label="Seokyun Kang" fill="#141417" fill-rule="evenodd"><g transform="translate(2 0)"><path d="M55 1H23A22 22 0 0 0 23 45H34A7.5 7.5 0 0 1 34 60H1L15 74H34A21.5 21.5 0 0 0 34 31H23A8 8 0 0 1 23 15H41Z"/><path fill="#e1213f" d="M56 6V21H41Z"/></g><g transform="translate(63.5 0)"><path d="M53.53 52H13.60A14.3 14.3 0 0 0 37.43 56.78L49.32 62.19A27 27 0 1 1 53.53 52ZM13.60 42H40.40A14.3 14.3 0 0 0 13.60 42Z"/></g><g transform="translate(122 0)"><path d="M27 20A27 27 0 1 0 27 74A27 27 0 1 0 27 20ZM27 33A14 14 0 1 1 27 61A14 14 0 1 1 27 33Z"/><path fill="#e1213f" d="M21.5 41.5H32.5V52.5H21.5Z"/></g><g transform="translate(182 0)"><path d="M0 2H13.5V73H0Z"/><path fill="#e1213f" d="M17 45 34.5 21H50.5L33 45Z"/><path d="M17 49H33L51 73H35Z"/></g><g transform="translate(237 0)"><path fill="#e1213f" d="M0 21H15L25.2 45.5 17.8 62.9Z"/><path d="M39.3 21H54L22.3 95H7.55Z"/></g><g transform="translate(295 0)"><path d="M50 21V73H36.5V68.8Q31 74 22.8 74C8.6 74 0 64.7 0 50V21H13.5V49Q13.5 61 24.4 61C31.7 61 36.5 55.7 36.5 48.2V21Z"/></g><g transform="translate(352 0)"><path d="M0 73V21H13.5V25.2Q19 20 27.2 20C41.4 20 50 29.3 50 44V73H36.5V45Q36.5 33 25.6 33C18.3 33 13.5 38.3 13.5 45.8V73Z"/></g><g transform="translate(429.5 0)"><path d="M0 2H14V73H0Z"/><path fill="#e1213f" d="M17.5 35.5 43 2H61L35.5 35.5Z"/><path d="M17.5 39.5H35.5L62 73H44Z"/></g><g transform="translate(492 0)"><path d="M54 73H41V69.03A27 27 0 1 1 41 24.97V21H54ZM27 33A14 14 0 1 0 27 61A14 14 0 1 0 27 33Z"/></g><g transform="translate(553 0)"><path d="M0 73V21H13.5V25.2Q19 20 27.2 20C41.4 20 50 29.3 50 44V73H36.5V45Q36.5 33 25.6 33C18.3 33 13.5 38.3 13.5 45.8V73Z"/></g><g transform="translate(609 0)"><path d="M54 69C54 86 42.3 95 26 95Q10 95 1.5 84L12.2 77Q17.5 83 26 83Q41 83 41 69.03A27 27 0 1 1 41 24.97V21H54ZM27 33A14 14 0 1 0 27 61A14 14 0 1 0 27 33Z"/></g></svg></a>
       <nav aria-label="Main" id="nav"><a href="#about">About</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#projects">Projects</a><a href="#education">Education</a></nav>
-      <a class="out cv" target="_blank" rel="noopener noreferrer" href="CV.pdf">CV</a>
+      <a class="out cv" target="_blank" rel="noopener noreferrer" href="cv_sykang.pdf">CV</a>
       <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
   </header>
@@ -220,8 +231,9 @@ footer a{color:var(--red)}
           <h1>Seokyun Kang</h1>
           <p class="role">Integrated M.S./Ph.D. Student</p>
           <p class="school">Graduate School of Artificial Intelligence, POSTECH</p>
-          <div class="contacts"><a class="email" href="mailto:sykang0330@postech.ac.kr">sykang0330@postech.ac.kr</a><a class="out" target="_blank" rel="noopener noreferrer" href="https://orcid.org/0009-0000-7934-4356">ORCID</a></div>
+          <div class="facts"><p class="advisor"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5 12 3l10 5.5L12 14 2 8.5ZM5.5 10.6V16c3.7 3.3 9.3 3.3 13 0v-5.4M22 8.5v7"/></svg><span>Advisor</span> <a class="advisor-link" target="_blank" rel="noopener noreferrer" href="https://heekap.github.io/">Hee-Kap Ahn</a></p><p class="location"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 10c0 5.2-7.5 12-7.5 12S4.5 15.2 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Pohang, South Korea</p></div>
           </div>
+          <div class="contacts" role="group" aria-label="Contact and profiles"><a class="email" href="mailto:sykang0330@postech.ac.kr" title="sykang0330@postech.ac.kr" aria-label="Email Seokyun Kang"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg><span>Email</span></a><a href="https://scholar.google.com/citations?user=dPbvZikAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg><span>Google Scholar</span></a><a href="https://github.com/sykang0330" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a><a href="https://dblp.org/pid/395/8520.html" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M3.075.002c-.096.013-.154.092-.094.31L4.97 7.73 3.1 8.6s-.56.26-.4.85l2.45 9.159s.16.59.72.33l6.169-2.869 1.3-.61s.52-.24.42-.79l-.01-.06-1.13-4.22-.658-2.45-.672-2.49v-.04s-.16-.59-.84-1L3.5.141s-.265-.16-.425-.139zM18.324 5.03a.724.724 0 0 0-.193.06l-5.602 2.6.862 3.2 1.09 4.08.01.06c.05.47-.411.79-.411.79l-1.88.87.5 1.89.04.1c.07.17.28.6.81.91l6.95 4.269s.68.41.52-.17l-1.981-7.4 1.861-.86s.56-.26.4-.85L18.85 5.42s-.116-.452-.526-.39z"/></svg><span>DBLP</span></a><a href="https://orcid.org/0009-0000-7934-4356" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none"><path fill="currentColor" d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg><span>ORCID</span></a></div>
         </div>
         <div class="research">
           <h2>Research interests</h2>
@@ -326,10 +338,14 @@ Minor in Mathematics</p></div>
     "en": "I’m interested in algorithms for processing trajectories. In particular, I study how to simplify polygonal curves in a streaming setting, where vertices arrive one at a time."
   },
   "email": "sykang0330@postech.ac.kr",
-  "scholar": "",
+  "advisor": "Hee-Kap Ahn",
+  "location": "Pohang, South Korea",
+  "advisorURL": "https://heekap.github.io/",
+  "scholar": "https://scholar.google.com/citations?user=dPbvZikAAAAJ\u0026hl=en",
+  "github": "https://github.com/sykang0330",
+  "dblp": "https://dblp.org/pid/395/8520.html",
   "orcid": "https://orcid.org/0009-0000-7934-4356",
-  "github": "",
-  "cv": "CV.pdf",
+  "cv": "cv_sykang.pdf",
   "research": [],
   "publications": [
     {
