@@ -19,8 +19,8 @@
 html{scroll-padding-top:var(--header);scroll-behavior:smooth}
 body,h1,h2,h3,p{margin:0}
 body{font:16px/1.63 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);letter-spacing:-.009em;background:#fff;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
-button,a,select{color:inherit;cursor:pointer;letter-spacing:inherit;font:inherit;text-decoration:none}
-button,select{background:none;border:0;padding:0}
+button,a{color:inherit;cursor:pointer;letter-spacing:inherit;font:inherit;text-decoration:none}
+button{background:none;border:0;padding:0}
 a:hover,button:hover{text-decoration:underline;text-underline-offset:4px}
 :focus-visible{outline:3px solid #e1213f;outline-offset:4px}
 ::selection{background:#ffd5dc}
@@ -28,7 +28,7 @@ a:hover,button:hover{text-decoration:underline;text-underline-offset:4px}
 .skip{position:absolute;top:-200px;left:10px;background:white;padding:12px;z-index:6}
 .skip:focus{top:8px}
 header{position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid var(--line)}
-.bar,nav,.contacts,.section-head,.tools,footer .wrap{display:flex;align-items:center}
+.bar,nav,.contacts,footer .wrap{display:flex;align-items:center}
 .bar{min-height:calc(var(--header) - 1px);gap:clamp(20px,3vw,42px)}
 .brand{display:block;width:clamp(183px,17vw,226px);margin-right:auto;font:700 24px/1 Arial,sans-serif;letter-spacing:-.05em}
 .brand:hover{text-decoration:none}
@@ -69,23 +69,19 @@ h1{font:400 clamp(41px,4.57vw,62px)/1.08 var(--serif);letter-spacing:-.058em;col
 .topic+.topic{margin-top:12px}
 .topic strong{color:var(--ink);font-weight:600;display:block}.topic{ text-wrap:pretty }
 h2{font:400 clamp(33px,3vw,42px)/1.12 var(--serif);letter-spacing:-.044em}
-.section-head{justify-content:space-between;gap:20px;padding-bottom:24px}
-.publications{padding:54px 0 0}
-select{color:var(--body);font-size:14px;line-height:1.45;background:white;border:1px solid #dedbdd;border-radius:5px;padding:8px 28px 8px 12px}
-.filter{display:none}
-.js .filter{display:inline-flex}
-.paper,.row{display:grid;grid-template-columns:clamp(105px,12.5vw,174px) minmax(0,1fr);border-top:1px solid var(--line);gap:20px}
-.paper{padding:29px 0 30px}
-.paper .year{font:italic 25px/1.18 var(--serif);color:var(--red);letter-spacing:-.03em}
-.paper h3{font:500 clamp(21px,1.85vw,25px)/1.28 var(--serif);letter-spacing:-.022em;text-wrap:pretty}
-.paper h3 a:hover{color:var(--red);text-decoration-thickness:1px}
+.listing{padding-top:54px}
+.listing+.listing{padding-top:24px}
+.listing h2{padding-bottom:24px}
+.entry,.row{display:grid;grid-template-columns:clamp(105px,12.5vw,174px) minmax(0,1fr);border-top:1px solid var(--line);gap:20px}
+.entry{padding:29px 0 30px}
+.entry .year{white-space:nowrap;font:italic 25px/1.18 var(--serif);color:var(--red);letter-spacing:-.03em}
+.entry h3{font:500 clamp(21px,1.85vw,25px)/1.28 var(--serif);letter-spacing:-.022em;text-wrap:pretty}
+.entry h3 a:hover{color:var(--red);text-decoration-thickness:1px}
 .authors{margin-top:9px;font-size:15px;color:var(--body)}
 .authors strong{color:#151517;font-weight:600}
+.talk .venue{margin-top:9px}
 .venue{margin-top:3px;font-size:15px;color:var(--secondary);font-style:italic}
-.tools{position:relative;flex-wrap:wrap;column-gap:23px;margin-top:12px;color:var(--red);font-size:14px;font-weight:550}
-.tools a{padding-block:5px}
 .rows{display:grid;grid-template-columns:minmax(160px,23%) minmax(0,1fr);column-gap:4%;border-top:1px solid #d6d4d5;padding:45px 0;margin-top:20px}
-.rows+.rows{margin-top:0}
 .rows h2{font-size:clamp(31px,2.6vw,38px)}
 .row{grid-template-columns:minmax(125px,21%) 1fr;padding:20px 0;gap:20px}
 .row:first-child{border:0;padding-top:4px}
@@ -135,8 +131,8 @@ footer a{color:var(--red)}
  .rows{display:block;padding:34px 0}
  .rows h2{margin-bottom:23px}
  .row{grid-template-columns:22% 1fr}
- .paper{grid-template-columns:81px minmax(0,1fr)}
- .publications{padding-top:37px}
+ .entry{grid-template-columns:110px minmax(0,1fr)}
+ .listing{padding-top:37px}
 }
 @media(max-width:590px){
  .wrap{width:87.5%}
@@ -160,16 +156,13 @@ footer a{color:var(--red)}
  .intro{font-size:20px;line-height:1.4}
  .role{font-size:17px}
  .school{font-size:15px;line-height:1.45}
- .section-head{padding-bottom:17px}
  h2{font-size:32px}
  .rows h2{font-size:29px}
- .filter select{font-size:13px;padding:7px 9px}
- .paper,.row{grid-template-columns:1fr;gap:9px;padding:23px 0}
- .paper .year{font-size:20px}
- .paper h3{font-size:21.5px}
+ .listing h2{padding-bottom:17px}
+ .entry,.row{grid-template-columns:1fr;gap:9px;padding:23px 0}
+ .entry .year{font-size:20px}
+ .entry h3{font-size:21.5px}
  .authors,.venue,.row p{font-size:14.5px}
- .tools{gap:0 18px;font-size:13.5px;margin-top:9px}
- .tools a{padding-block:8px}
  .rows{padding:32px 0}
  .row{padding:17px 0;gap:3px}
  .row h3{font-size:16.5px}
@@ -187,25 +180,21 @@ footer a{color:var(--red)}
 }
 @media(max-width:365px){
  .wrap{width:89%}
- .tools{column-gap:11px}
  .contacts a{font-size:12px}
  .facts{font-size:13px;column-gap:8px}
- .section-head{gap:8px}
- .filter select{padding-inline:5px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav a:after{transition:none}}
 @media print{
  :root{--paper:white}
- header,footer,.tools,.filter,.js .filter{display:none!important}
+ header,footer{display:none!important}
  .wrap{width:100%}
  .hero,.rows{padding:18px 0}
  .portrait{max-width:115px}
- .paper,.row{break-inside:avoid;padding:12px 0}
- .paper[hidden]{display:grid!important}
+ .entry,.row{break-inside:avoid;padding:12px 0}
  h1{font-size:40px}
  h2,.rows h2{font-size:23px;break-after:avoid}
- .intro,.paper h3,.row h3{font-size:15px}
- .publications{padding-top:19px}
+ .intro,.entry h3,.row h3{font-size:15px}
+ .listing,.listing+.listing{padding-top:19px}
  .topic,.role,.school,.authors,.venue,.row p,.contacts a,.period{font-size:12px}
 }
 /*! Google Scholar glyph from Academicons, original path with padding trimmed by the viewBox.
@@ -339,47 +328,53 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
       </div>
     </section>
-    <section id="publications" class="wrap publications">
-      <div class="section-head">
-        <h2>Publications</h2>
-        <label class="filter"><select id="filter" aria-label="Filter publications by year"><option value="">All years</option><option>2026</option><option>2025</option></select></label>
-      </div>
+    <section id="publications" class="wrap listing">
+      <h2>Publications</h2>
       
-        <article class="paper" data-year="2026">
+        <article class="entry paper">
           <div class="year">2026</div>
           <div>
-            <h3><a href="https://doi.org/10.4230/LIPIcs.SoCG.2026.108" target="_blank" rel="noopener noreferrer">CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations (CG Challenge)</a></h3>
+            <h3><a class="out" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.4230/LIPIcs.SoCG.2026.108">CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations (CG Challenge)</a></h3>
             <p class="authors">Jaegun Lee, <strong>Seokyun Kang</strong>, Hyeonseok Lee, Hyeyun Yang, Taehoon Ahn</p>
-            <p class="venue">42nd International Symposium on Computational Geometry (SoCG 2026)</p>
-            <div class="tools"><a class="out" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.4230/LIPIcs.SoCG.2026.108">DOI</a><a class="out" target="_blank" rel="noopener noreferrer" href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol367-socg2026/LIPIcs.SoCG.2026.108/LIPIcs.SoCG.2026.108.pdf">PDF</a></div>
+            <p class="venue">42nd International Symposium on Computational Geometry (SoCG)</p>
           </div>
         </article>
-        <article class="paper" data-year="2025">
+        <article class="entry paper">
           <div class="year">2025</div>
           <div>
-            <h3><a href="https://doi.org/10.1137/1.9781611978322.117" target="_blank" rel="noopener noreferrer">Minimum Convex Hull and Maximum Overlap of Two Convex Polytopes</a></h3>
+            <h3><a class="out" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1137/1.9781611978322.117">Minimum Convex Hull and Maximum Overlap of Two Convex Polytopes</a></h3>
             <p class="authors">Mook Kwon Jung, <strong>Seokyun Kang</strong>, Hee-Kap Ahn</p>
-            <p class="venue">ACM-SIAM Symposium on Discrete Algorithms (SODA 2025)</p>
-            <div class="tools"><a class="out" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1137/1.9781611978322.117">DOI</a></div>
+            <p class="venue">ACM-SIAM Symposium on Discrete Algorithms (SODA)</p>
           </div>
         </article>
     </section>
-    <section id="talks" class="rows wrap">
+    <section id="talks" class="wrap listing">
       <h2>Talks</h2>
-      <div class="items">
-        <article class="row">
-          <span class="period">Aug 2026</span>
-          <div><h3>CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations</h3><p>26th Korea–Japan Joint Workshop on Algorithms and Computation (WAAC 2026)</p></div>
+      
+        <article class="entry talk">
+          <div class="year">Aug 2026</div>
+          <div>
+            <h3>CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations</h3>
+            
+            <p class="venue">26th Korea–Japan Joint Workshop on Algorithms and Computation (WAAC)</p>
+          </div>
         </article>
-        <article class="row">
-          <span class="period">Jun 2026</span>
-          <div><h3>CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations</h3><p>42nd International Symposium on Computational Geometry (SoCG 2026)</p></div>
+        <article class="entry talk">
+          <div class="year">Jun 2026</div>
+          <div>
+            <h3>CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations</h3>
+            
+            <p class="venue">42nd International Symposium on Computational Geometry (SoCG)</p>
+          </div>
         </article>
-        <article class="row">
-          <span class="period">Aug 2025</span>
-          <div><h3>Minimum Convex Hull of Two Convex Polytopes</h3><p>25th Japan–Korea Joint Workshop on Algorithms and Computation (WAAC 2025)</p></div>
+        <article class="entry talk">
+          <div class="year">Aug 2025</div>
+          <div>
+            <h3>Minimum Convex Hull of Two Convex Polytopes</h3>
+            
+            <p class="venue">25th Japan–Korea Joint Workshop on Algorithms and Computation (WAAC)</p>
+          </div>
         </article>
-      </div>
     </section>
     <section id="projects" class="rows wrap">
       <h2>Research projects</h2>
@@ -435,7 +430,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "year": "2026",
       "title": "CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations (CG Challenge)",
       "authors": "Jaegun Lee, Seokyun Kang, Hyeonseok Lee, Hyeyun Yang, Taehoon Ahn",
-      "venue": "42nd International Symposium on Computational Geometry (SoCG 2026)",
+      "venue": "42nd International Symposium on Computational Geometry (SoCG)",
       "url": "https://doi.org/10.4230/LIPIcs.SoCG.2026.108",
       "pdf": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol367-socg2026/LIPIcs.SoCG.2026.108/LIPIcs.SoCG.2026.108.pdf"
     },
@@ -443,7 +438,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "year": "2025",
       "title": "Minimum Convex Hull and Maximum Overlap of Two Convex Polytopes",
       "authors": "Mook Kwon Jung, Seokyun Kang, Hee-Kap Ahn",
-      "venue": "ACM-SIAM Symposium on Discrete Algorithms (SODA 2025)",
+      "venue": "ACM-SIAM Symposium on Discrete Algorithms (SODA)",
       "url": "https://doi.org/10.1137/1.9781611978322.117",
       "pdf": ""
     }
@@ -455,7 +450,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         "en": "CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations"
       },
       "place": {
-        "en": "26th Korea–Japan Joint Workshop on Algorithms and Computation (WAAC 2026)"
+        "en": "26th Korea–Japan Joint Workshop on Algorithms and Computation (WAAC)"
       }
     },
     {
@@ -464,7 +459,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         "en": "CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations"
       },
       "place": {
-        "en": "42nd International Symposium on Computational Geometry (SoCG 2026)"
+        "en": "42nd International Symposium on Computational Geometry (SoCG)"
       }
     },
     {
@@ -473,7 +468,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         "en": "Minimum Convex Hull of Two Convex Polytopes"
       },
       "place": {
-        "en": "25th Japan–Korea Joint Workshop on Algorithms and Computation (WAAC 2025)"
+        "en": "25th Japan–Korea Joint Workshop on Algorithms and Computation (WAAC)"
       }
     }
   ],
@@ -549,11 +544,6 @@ window.addEventListener('scroll',activeSection,{passive:true});
 window.addEventListener('resize',activeSection);
 window.addEventListener('hashchange',activeSection);
 activeSection();
-const filter=document.querySelector('#filter');
-if(filter)filter.onchange=()=>{
-  document.querySelectorAll('#publications .paper').forEach(p=>p.hidden=!!filter.value&&p.dataset.year!==filter.value);
-  activeSection();
-};
 </script>
 </body>
 </html>
