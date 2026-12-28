@@ -63,7 +63,9 @@ h1{font:400 clamp(41px,4.57vw,62px)/1.08 var(--serif);letter-spacing:-.058em;col
 .contacts a:hover .icon{color:#9c132a}
 .research h2{font:600 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:16px;display:flex;align-items:center;gap:9px}
 .research h2:before{content:"";height:8px;width:8px;background:#e1213f}
-.intro{font:400 clamp(20px,1.65vw,23px)/1.43 var(--serif);letter-spacing:-.018em;text-wrap:pretty;white-space:pre-line;margin-bottom:18px}
+.intro{font-size:17px;line-height:1.65;letter-spacing:normal;color:#29292e;margin-bottom:18px;max-width:66ch}
+.intro p{white-space:pre-line;text-wrap:pretty}
+.intro p+p{margin-top:.8em}
 .research .intro:last-child{margin-bottom:0}
 .topic{font-size:15px;color:var(--body);line-height:1.65;letter-spacing:-.004em}
 .topic+.topic{margin-top:12px}
@@ -72,18 +74,18 @@ h2{font:400 clamp(33px,3vw,42px)/1.12 var(--serif);letter-spacing:-.044em}
 .listing{padding-top:54px}
 .listing+.listing{padding-top:24px}
 .listing h2{padding-bottom:24px}
-.entry,.row{display:grid;grid-template-columns:clamp(105px,12.5vw,174px) minmax(0,1fr);border-top:1px solid var(--line);gap:20px}
+.entry,.row{border-top:1px solid var(--line)}
 .entry{padding:29px 0 30px}
-.entry .year{white-space:nowrap;font:italic 25px/1.18 var(--serif);color:var(--red);letter-spacing:-.03em}
 .entry h3{font:500 clamp(21px,1.85vw,25px)/1.28 var(--serif);letter-spacing:-.022em;text-wrap:pretty}
 .entry h3 a:hover{color:var(--red);text-decoration-thickness:1px}
 .authors{margin-top:9px;font-size:15px;color:var(--body)}
 .authors strong{color:#151517;font-weight:600}
 .talk .venue{margin-top:9px}
-.venue{margin-top:3px;font-size:15px;color:var(--secondary);font-style:italic}
+.venue{margin-top:3px;font-size:15px;color:var(--secondary);font-style:italic;text-wrap:pretty}
+.venue .date{white-space:nowrap}
 .rows{display:grid;grid-template-columns:minmax(160px,23%) minmax(0,1fr);column-gap:4%;border-top:1px solid #d6d4d5;padding:45px 0;margin-top:20px}
 .rows h2{font-size:clamp(31px,2.6vw,38px)}
-.row{grid-template-columns:minmax(125px,21%) 1fr;padding:20px 0;gap:20px}
+.row{display:grid;grid-template-columns:minmax(125px,21%) 1fr;padding:20px 0;gap:20px}
 .row:first-child{border:0;padding-top:4px}
 .row:last-child{padding-bottom:3px}
 .period{font:400 14px/1.65 Arial;letter-spacing:0;color:var(--red);font-variant-numeric:tabular-nums}
@@ -101,7 +103,7 @@ footer a{color:var(--red)}
  .profile{grid-template-columns:32% minmax(0,1fr);column-gap:20px}
  .school{font-size:16px}
  .role{font-size:18px}
- .intro{font-size:20px}
+ .intro{font-size:16px}
  .row{grid-template-columns:minmax(105px,22%) 1fr}
  .rows{column-gap:3%}
 }
@@ -126,12 +128,10 @@ footer a{color:var(--red)}
  h1{font-size:clamp(42px,10.8vw,65px);margin-bottom:14px}
  .research{border-top:1px solid #f0dfe2;margin-top:30px;padding-top:27px}
  .research h2{font-size:11.5px;margin-bottom:12px}
- .intro{font-size:21px;margin-bottom:17px;max-width:680px}
  .topic{max-width:680px}
  .rows{display:block;padding:34px 0}
  .rows h2{margin-bottom:23px}
  .row{grid-template-columns:22% 1fr}
- .entry{grid-template-columns:110px minmax(0,1fr)}
  .listing{padding-top:37px}
 }
 @media(max-width:590px){
@@ -153,18 +153,16 @@ footer a{color:var(--red)}
  .research{margin-top:23px;padding-top:23px}
  h1{font-size:clamp(40px,12.8vw,62px)}
  .topic{font-size:14.5px}
- .intro{font-size:20px;line-height:1.4}
  .role{font-size:17px}
  .school{font-size:15px;line-height:1.45}
  h2{font-size:32px}
  .rows h2{font-size:29px}
  .listing h2{padding-bottom:17px}
- .entry,.row{grid-template-columns:1fr;gap:9px;padding:23px 0}
- .entry .year{font-size:20px}
+ .entry{padding:23px 0}
  .entry h3{font-size:21.5px}
  .authors,.venue,.row p{font-size:14.5px}
  .rows{padding:32px 0}
- .row{padding:17px 0;gap:3px}
+ .row{grid-template-columns:1fr;padding:17px 0;gap:3px}
  .row h3{font-size:16.5px}
  .period{font-size:13.5px;font-weight:500}
  .rows h2{margin-bottom:18px}
@@ -323,7 +321,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <div class="research">
           <h2>About Me</h2>
-          <p class="intro">I’m an integrated M.S./Ph.D. student in the Graduate School of Artificial Intelligence at POSTECH. I’m interested in computational geometry, particularly in how streaming algorithms can simplify polygonal curves as new vertices arrive. The goal is to keep the simplified trajectory close to the original, with dissimilarity measured by Dynamic Time Warping (DTW) or the Fréchet distance.</p>
+          <div class="intro"><p>I’m an integrated M.S./Ph.D. student in the Graduate School of Artificial Intelligence at POSTECH.</p><p>I’m interested in computational geometry, particularly in how streaming algorithms can simplify polygonal curves as new vertices arrive. The goal is to keep the simplified trajectory close to the original, with dissimilarity measured by Dynamic Time Warping (DTW) or the Fréchet distance.</p></div>
           
         </div>
       </div>
@@ -332,48 +330,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <h2>Publications</h2>
       
         <article class="entry paper">
-          <div class="year">2026</div>
-          <div>
-            <h3><a class="out" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.4230/LIPIcs.SoCG.2026.108">CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations (CG Challenge)</a></h3>
-            <p class="authors">Jaegun Lee, <strong>Seokyun Kang</strong>, Hyeonseok Lee, Hyeyun Yang, Taehoon Ahn</p>
-            <p class="venue">42nd International Symposium on Computational Geometry (SoCG)</p>
-          </div>
+          <h3><a class="out" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.4230/LIPIcs.SoCG.2026.108">CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations (CG Challenge)</a></h3>
+          <p class="authors">Jaegun Lee, <strong>Seokyun Kang</strong>, Hyeonseok Lee, Hyeyun Yang, Taehoon Ahn</p>
+          <p class="venue">42nd International Symposium on Computational Geometry (SoCG), <span class="date">2026</span></p>
         </article>
         <article class="entry paper">
-          <div class="year">2025</div>
-          <div>
-            <h3><a class="out" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1137/1.9781611978322.117">Minimum Convex Hull and Maximum Overlap of Two Convex Polytopes</a></h3>
-            <p class="authors">Mook Kwon Jung, <strong>Seokyun Kang</strong>, Hee-Kap Ahn</p>
-            <p class="venue">ACM-SIAM Symposium on Discrete Algorithms (SODA)</p>
-          </div>
+          <h3><a class="out" target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1137/1.9781611978322.117">Minimum Convex Hull and Maximum Overlap of Two Convex Polytopes</a></h3>
+          <p class="authors">Mook Kwon Jung, <strong>Seokyun Kang</strong>, Hee-Kap Ahn</p>
+          <p class="venue">ACM-SIAM Symposium on Discrete Algorithms (SODA), <span class="date">2025</span></p>
         </article>
     </section>
     <section id="talks" class="wrap listing">
       <h2>Talks</h2>
       
         <article class="entry talk">
-          <div class="year">Aug 2026</div>
-          <div>
-            <h3>CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations</h3>
-            
-            <p class="venue">26th Korea–Japan Joint Workshop on Algorithms and Computation (WAAC)</p>
-          </div>
+          <h3>CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations</h3>
+          
+          <p class="venue">26th Korea–Japan Joint Workshop on Algorithms and Computation (WAAC), <span class="date">Aug 2026</span></p>
         </article>
         <article class="entry talk">
-          <div class="year">Jun 2026</div>
-          <div>
-            <h3>CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations</h3>
-            
-            <p class="venue">42nd International Symposium on Computational Geometry (SoCG)</p>
-          </div>
+          <h3>CG#Hunters Approach to Central Triangulation Under Parallel Flip Operations</h3>
+          
+          <p class="venue">42nd International Symposium on Computational Geometry (SoCG), <span class="date">Jun 2026</span></p>
         </article>
         <article class="entry talk">
-          <div class="year">Aug 2025</div>
-          <div>
-            <h3>Minimum Convex Hull of Two Convex Polytopes</h3>
-            
-            <p class="venue">25th Japan–Korea Joint Workshop on Algorithms and Computation (WAAC)</p>
-          </div>
+          <h3>Minimum Convex Hull of Two Convex Polytopes</h3>
+          
+          <p class="venue">25th Japan–Korea Joint Workshop on Algorithms and Computation (WAAC), <span class="date">Aug 2025</span></p>
         </article>
     </section>
     <section id="projects" class="rows wrap">
@@ -413,7 +396,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     "en": "Graduate School of Artificial Intelligence, POSTECH"
   },
   "bio": {
-    "en": "I’m an integrated M.S./Ph.D. student in the Graduate School of Artificial Intelligence at POSTECH. I’m interested in computational geometry, particularly in how streaming algorithms can simplify polygonal curves as new vertices arrive. The goal is to keep the simplified trajectory close to the original, with dissimilarity measured by Dynamic Time Warping (DTW) or the Fréchet distance."
+    "en": "I’m an integrated M.S./Ph.D. student in the Graduate School of Artificial Intelligence at POSTECH.\n\nI’m interested in computational geometry, particularly in how streaming algorithms can simplify polygonal curves as new vertices arrive. The goal is to keep the simplified trajectory close to the original, with dissimilarity measured by Dynamic Time Warping (DTW) or the Fréchet distance."
   },
   "email": "sykang0330@postech.ac.kr",
   "advisor": "Hee-Kap Ahn",
